@@ -374,8 +374,20 @@
 
     .obj-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
+    }
+
+    @media (max-width: 1100px) {
+      .obj-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .obj-list {
+        grid-template-columns: 1fr;
+      }
     }
 
     .obj-card {
@@ -651,7 +663,7 @@
     <div class="brief-header">
       <div class="brief-header-left">
         <h1>Brief de diagnóstico estratégico</h1>
-        <h2>Propuesta SEO — Grupo McTree</h2>
+        <h2>Propuesta Estratégica SEO</h2>
       </div>
       <div class="brief-header-right">
         <div class="date">Abril 2026</div>
@@ -664,11 +676,11 @@
       <div class="info-grid">
         <div class="info-card">
           <div class="label">Empresa / Cliente</div>
-          <input id="f-empresa" type="text" placeholder="Grupo McTree" value="Grupo McTree" oninput="autosave()">
+          <input id="f-empresa" type="text" placeholder="Nombre de la empresa" oninput="autosave()">
         </div>
         <div class="info-card">
           <div class="label">Dominio principal</div>
-          <input id="f-sitio" type="text" placeholder="mctree.com.mx" value="mctree.com.mx" oninput="autosave()">
+          <input id="f-sitio" type="text" placeholder="ejemplo.com" oninput="autosave()">
         </div>
         <div class="info-card">
           <div class="label">Fecha</div>
@@ -721,150 +733,153 @@
           <div class="check-tag tag-optional">Opcional</div>
         </div>
       </div>
-      <div class="progress-bar-wrap">
-        <div class="progress-label">Disponibilidad total</div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="prog-fill" style="width:0%"></div>
-        </div>
-        <div class="progress-pct" id="prog-pct">0 / 5</div>
-      </div>
     </div>
 
-    <div class="section">
-      <div class="section-title">Enfoque y Objetivos</div>
-      <div class="obj-list">
-        <div class="obj-card">
-          <div class="obj-num">1</div>
-          <div class="obj-q">¿Qué servicio tiene mayor prioridad comercial?</div>
-          <select id="obj1" onchange="autosave()">
-            <option value="">— Seleccionar —</option>
-            <option>Trade Marketing</option>
-            <option>Experiential Marketing / BTL</option>
-            <option>Digital Solutions</option>
-            <option>Staff Training</option>
-            <option>Materiales POP / Stands</option>
-            <option>Todos los servicios por igual</option>
-          </select>
-        </div>
+  <div class="section">
+    <div class="section-title">Estrategia y Alcance Comercial</div>
+    <div class="obj-list">
+      <!-- Fila 1 -->
+      <div class="obj-card">
+        <div class="obj-num">1</div>
+        <div class="obj-q">¿Qué servicio tiene mayor prioridad comercial?</div>
+        <select id="obj1" onchange="autosave()">
+          <option value="">— Seleccionar —</option>
+          <option>Trade Marketing</option>
+          <option>Experiential Marketing / BTL</option>
+          <option>Digital Solutions</option>
+          <option>Staff Training</option>
+          <option>Materiales POP / Stands</option>
+          <option>Todos los servicios por igual</option>
+        </select>
+      </div>
 
-        <div class="obj-card">
-          <div class="obj-num">2</div>
-          <div class="obj-q">¿Cuál es el alcance geográfico objetivo?</div>
-          <select id="obj2" onchange="autosave()">
-            <option value="">— Seleccionar —</option>
-            <option>Solo Ciudad de México</option>
-            <option>CDMX + Zona Metropolitana</option>
-            <option>Principales ciudades del país</option>
-            <option>Cobertura nacional completa</option>
-            <option>Internacional</option>
-          </select>
-        </div>
+      <div class="obj-card">
+        <div class="obj-num">2</div>
+        <div class="obj-q">¿Cuál es el alcance geográfico objetivo?</div>
+        <select id="obj2" onchange="autosave()">
+          <option value="">— Seleccionar —</option>
+          <option>Solo Ciudad de México</option>
+          <option>CDMX + Zona Metropolitana</option>
+          <option>Principales ciudades del país</option>
+          <option>Cobertura nacional completa</option>
+          <option>Internacional</option>
+        </select>
+      </div>
 
-        <div class="obj-card">
-          <div class="obj-num">3</div>
-          <div class="obj-q">Principal KPI que quieren mejorar:</div>
-          <select id="obj3" onchange="autosave()">
-            <option value="">— Seleccionar —</option>
-            <option>Generar leads y prospectos</option>
-            <option>Visibilidad y Brand Awareness</option>
-            <option>Superar tráfico de competidores</option>
-            <option>Limpieza técnica / Penalizaciones</option>
-            <option>Reclutamiento de talento</option>
-          </select>
-        </div>
+      <div class="obj-card">
+        <div class="obj-num">3</div>
+        <div class="obj-q">Principal KPI que quieren mejorar:</div>
+        <select id="obj3" onchange="autosave()">
+          <option value="">— Seleccionar —</option>
+          <option>Generar leads y prospectos</option>
+          <option>Visibilidad y Brand Awareness</option>
+          <option>Superar tráfico de competidores</option>
+          <option>Limpieza técnica / Penalizaciones</option>
+          <option>Reclutamiento de talento</option>
+        </select>
+      </div>
 
-        <div class="obj-card">
-          <div class="obj-num">4</div>
-          <div class="obj-q">Disponibilidad para generación de contenido:</div>
-          <select id="obj4" onchange="autosave()">
-            <option value="">— Seleccionar —</option>
-            <option>Equipo interno listo para ejecutar</option>
-            <option>Equipo interno con ayuda de agencia</option>
-            <option>Delegar 100% a la agencia SEO</option>
-            <option>No contemplado actualmente</option>
-          </select>
-        </div>
+      <!-- Fila 2 -->
+      <div class="obj-card">
+        <div class="obj-num">4</div>
+        <div class="obj-q">Disponibilidad para generación de contenido:</div>
+        <select id="obj4" onchange="autosave()">
+          <option value="">— Seleccionar —</option>
+          <option>Equipo interno listo para ejecutar</option>
+          <option>Equipo interno con ayuda de agencia</option>
+          <option>Delegar 100% a la agencia SEO</option>
+          <option>No contemplado actualmente</option>
+        </select>
+      </div>
 
-        <div class="obj-card">
-          <div class="obj-num">5</div>
-          <div class="obj-q">Experiencia previa con SEO comercial:</div>
-          <select id="obj5" onchange="autosave()">
-            <option value="">— Seleccionar —</option>
-            <option>Ninguna, proyecto nuevo</option>
-            <option>Sí, resultados satisfactorios</option>
-            <option>Sí, resultados por debajo de lo esperado</option>
-            <option>Solo acciones técnicas sin estrategia</option>
-          </select>
-        </div>
+      <div class="obj-card">
+        <div class="obj-num">5</div>
+        <div class="obj-q">Experiencia previa con SEO comercial:</div>
+        <select id="obj5" onchange="autosave()">
+          <option value="">— Seleccionar —</option>
+          <option>Ninguna, proyecto nuevo</option>
+          <option>Sí, resultados satisfactorios</option>
+          <option>Sí, resultados por debajo de lo esperado</option>
+          <option>Solo acciones técnicas sin estrategia</option>
+        </select>
+      </div>
 
-        <div class="obj-card">
-          <div class="obj-num">6</div>
-          <div class="obj-q">Nivel de urgencia o fecha de lanzamiento:</div>
-          <select id="obj6" onchange="autosave()">
-            <option value="">— Seleccionar —</option>
-            <option>Normal (Proceso estándar)</option>
-            <option>Alta (Menos de 30 días)</option>
-            <option>Crítica (Lanzamiento inminente)</option>
-          </select>
-        </div>
+      <div class="obj-card">
+        <div class="obj-num">6</div>
+        <div class="obj-q">Nivel de urgencia o fecha de lanzamiento:</div>
+        <select id="obj6" onchange="autosave()">
+          <option value="">— Seleccionar —</option>
+          <option>Normal (Proceso estándar)</option>
+          <option>Alta (Menos de 30 días)</option>
+          <option>Crítica (Lanzamiento inminente)</option>
+        </select>
+      </div>
 
-        <div class="obj-card">
-          <div class="obj-num">7</div>
-          <div class="obj-q">¿Quién implementará las optimizaciones técnicas?</div>
-          <select id="obj7" onchange="autosave()">
-            <option value="">— Seleccionar —</option>
-            <option>Equipo de desarrollo del cliente (Consultoría)</option>
-            <option>Deseamos que la agencia implemente (Directo)</option>
-            <option>Modelo mixto (Apoyo mutuo)</option>
-            <option>Aún no lo hemos definido</option>
-          </select>
-        </div>
+      <!-- Fila 3 -->
+      <div class="obj-card">
+        <div class="obj-num">7</div>
+        <div class="obj-q">¿Quién implementará las optimizaciones técnicas?</div>
+        <select id="obj7" onchange="autosave()">
+          <option value="">— Seleccionar —</option>
+          <option>Equipo de desarrollo del cliente (Consultoría)</option>
+          <option>Deseamos que la agencia implemente (Directo)</option>
+          <option>Modelo mixto (Apoyo mutuo)</option>
+          <option>Aún no lo hemos definido</option>
+        </select>
+      </div>
+
+      <div class="obj-card">
+        <div class="obj-num">8</div>
+        <div class="obj-q">Tamaño aproximado del sitio web:</div>
+        <select id="obj8" onchange="autosave()">
+          <option value="">— Seleccionar —</option>
+          <option>Pequeño (Menos de 100 páginas)</option>
+          <option>Mediano (100 - 1,000 páginas)</option>
+          <option>Grande / E-commerce (>1,000 páginas)</option>
+          <option>Aun no se ha auditado</option>
+        </select>
+      </div>
+
+      <div class="obj-card">
+        <div class="obj-num">9</div>
+        <div class="obj-q">Idiomas y Mercados:</div>
+        <select id="obj9" onchange="autosave()">
+          <option value="">— Seleccionar —</option>
+          <option>Solo Español (Mercado local/nacional)</option>
+          <option>Multilingüe (Español + otros idiomas)</option>
+          <option>A expansión futura</option>
+        </select>
+      </div>
+
+      <!-- Fila 4 (2 items) -->
+      <div class="obj-card">
+        <div class="obj-num">10</div>
+        <div class="obj-q">Necesidad de Linkbuilding / Autoridad:</div>
+        <select id="obj10" onchange="autosave()">
+          <option value="">— Seleccionar —</option>
+          <option>Sí, se requiere estrategia de enlaces</option>
+          <option>No, solo SEO On-Page técnico</option>
+          <option>Lo evaluaremos según auditoría</option>
+        </select>
+      </div>
+
+      <div class="obj-card">
+        <div class="obj-num">11</div>
+        <div class="obj-q">Competidores directos (URLs o Nombres):</div>
+        <input id="obj11" type="text" placeholder="Ej. competidor1.com, competidor2.com" class="notes-box"
+          style="min-height: 44px; padding: 10px 14px;" oninput="autosave()">
       </div>
     </div>
+  </div>
 
     <div class="section">
-      <div class="section-title">Alcance y Complejidad</div>
-      <div class="obj-list">
-        <div class="obj-card">
-          <div class="obj-num">8</div>
-          <div class="obj-q">Tamaño aproximado del sitio web:</div>
-          <select id="obj8" onchange="autosave()">
-            <option value="">— Seleccionar —</option>
-            <option>Pequeño (Menos de 100 páginas)</option>
-            <option>Mediano (100 - 1,000 páginas)</option>
-            <option>Grande / E-commerce (>1,000 páginas)</option>
-            <option>Aun no se ha auditado</option>
-          </select>
+      <div class="section-title">Nivel de Finalización del Brief</div>
+      <div class="progress-bar-wrap" style="background: rgba(255,255,255,0.5); border: 1px solid var(--color-border); padding: 20px;">
+        <div class="progress-label" style="font-size: 14px; min-width: 150px;">Progreso del Diagnóstico</div>
+        <div class="progress-bar" style="height: 12px;">
+          <div class="progress-fill" id="prog-fill" style="width:0%; transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);"></div>
         </div>
-
-        <div class="obj-card">
-          <div class="obj-num">9</div>
-          <div class="obj-q">Idiomas y Mercados:</div>
-          <select id="obj9" onchange="autosave()">
-            <option value="">— Seleccionar —</option>
-            <option>Solo Español (Mercado local/nacional)</option>
-            <option>Multilingüe (Español + otros idiomas)</option>
-            <option>A expansión futura</option>
-          </select>
-        </div>
-
-        <div class="obj-card">
-          <div class="obj-num">10</div>
-          <div class="obj-q">Necesidad de Linkbuilding / Autoridad:</div>
-          <select id="obj10" onchange="autosave()">
-            <option value="">— Seleccionar —</option>
-            <option>Sí, se requiere estrategia de enlaces</option>
-            <option>No, solo SEO On-Page técnico</option>
-            <option>Lo evaluaremos según auditoría</option>
-          </select>
-        </div>
-
-        <div class="obj-card">
-          <div class="obj-num">11</div>
-          <div class="obj-q">Competidores directos (URLs o Nombres):</div>
-          <input id="obj11" type="text" placeholder="Ej. competidor1.com, competidor2.com" class="notes-box"
-            style="min-height: 44px; padding: 10px 14px;" oninput="autosave()">
-        </div>
+        <div class="progress-pct" id="prog-pct" style="font-size: 16px; min-width: 60px;">0 / 16</div>
       </div>
     </div>
 
@@ -968,6 +983,7 @@
 
     function autosave() {
       setBadge(false);
+      updateProgress(); // Actualización visual INSTANTÁNEA
       clearTimeout(saveTimer);
       saveTimer = setTimeout(async () => {
         try {
@@ -988,12 +1004,38 @@
     }
 
     function updateProgress() {
-      const items = document.querySelectorAll('.check-item');
-      const checked = document.querySelectorAll('.check-item.checked');
-      const pct = Math.round((checked.length / items.length) * 100);
+      // 1. Contar Checklist (5 items)
+      const checksCount = document.querySelectorAll('.check-item.checked').length;
+      
+      // 2. Contar Selects de objetivos (obj1 al obj10)
+      const selects = ['obj1', 'obj2', 'obj3', 'obj4', 'obj5', 'obj6', 'obj7', 'obj8', 'obj9', 'obj10'];
+      let selectCount = 0;
+      selects.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value !== "") selectCount++;
+      });
+      
+      // 3. Contar Campo de competidores (obj11)
+      const compVal = document.getElementById('obj11').value.trim();
+      const compCount = compVal !== "" ? 1 : 0;
+      
+      // Cálculo Final
+      const totalCount = checksCount + selectCount + compCount;
+      const maxItems = 16; // 5 (checks) + 10 (selects) + 1 (input)
+      const pct = Math.round((totalCount / maxItems) * 100);
+      
       const fill = document.getElementById('prog-fill');
       fill.style.width = pct + '%';
-      document.getElementById('prog-pct').textContent = checked.length + ' / ' + items.length;
+      document.getElementById('prog-pct').textContent = totalCount + ' / ' + maxItems;
+
+      // Colores dinámicos según progreso
+      if (pct < 30) {
+        fill.style.background = 'linear-gradient(90deg, #ef4444, #f87171)'; // Rojo
+      } else if (pct < 70) {
+        fill.style.background = 'linear-gradient(90deg, #f59e0b, #fbbf24)'; // Naranja
+      } else {
+        fill.style.background = 'linear-gradient(90deg, var(--color-primary), #3b82f6)'; // Azul McTree
+      }
     }
 
     async function resetForm() {
