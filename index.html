@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brief de Diagnóstico SEO | Grupo McTree</title>
+  <style>
+    :root {
+      --color-primary: #185FA5;
+      --color-primary-dark: #0C447C;
+      --color-primary-light: #E6F1FB;
+      --color-bg-body: #f8fafc;
+      --color-bg-card: #ffffff;
+      --color-bg-secondary: #f1f5f9;
+      --color-text-primary: #1e293b;
+      --color-text-secondary: #475569;
+      --color-text-tertiary: #94a3b8;
+      --color-border: #e2e8f0;
+      --color-success: #22c55e;
+      --color-success-bg: #f0fdf4;
+      --color-success-text: #166534;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-main: 'DM Sans', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--color-bg-body);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(24, 95, 165, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(24, 95, 165, 0.05) 0px, transparent 50%);
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .brief-wrap {
+      font-family: var(--font-main);
+      max-width: 90%;
+      margin: 40px auto;
+      padding: 3rem;
+      color: var(--color-text-primary);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brief-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--color-bg-secondary);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      gap: 1.5rem;
+    }
+
+    .brief-header-left h1 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin: 0 0 8px;
+    }
+
+    .brief-header-left h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+      color: var(--color-text-primary);
+    }
+
+    .brief-header-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .brief-header-right .date {
+      font-size: 13px;
+      color: var(--color-text-tertiary);
+      font-family: var(--font-mono);
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: var(--color-bg-secondary);
+      color: var(--color-text-secondary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .badge.saved {
+      background: var(--color-success-bg);
+      color: var(--color-success-text);
+      border: 1px solid rgba(34, 197, 94, 0.1);
+    }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-border);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card:focus-within {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px rgba(24, 95, 165, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .info-card .label {
+      font-size: 10px;
+      color: var(--color-text-tertiary);
+      margin-bottom: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .info-card input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-family: var(--font-main);
+      color: var(--color-text-primary);
+      padding: 0;
+      font-weight: 500;
+    }
+
+    .info-card input::placeholder {
+      color: var(--color-text-tertiary);
+      opacity: 0.5;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--color-bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item:hover {
+      background: var(--color-bg-secondary);
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--color-border);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      background: #fff;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      transform: scale(1.05);
+    }
+
+    .check-item.checked .check-box::after {
+      content: '';
+      width: 11px;
+      height: 6px;
+      border-left: 2.5px solid #fff;
+      border-bottom: 2.5px solid #fff;
+      transform: rotate(-45deg) translateY(-1px);
+      display: block;
+    }
+
+    .check-text {
+      flex: 1;
+    }
+
+    .check-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--color-text-primary);
+    }
+
+    .check-text span {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    .check-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+
+    .tag-required {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fee2e2;
+    }
+
+    .tag-optional {
+      background: #f0f9ff;
+      color: #075985;
+      border: 1px solid #e0f2fe;
+    }
+
+    .tag-ideal {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fef3c7;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--color-bg-secondary);
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      min-width: 120px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary), #3b82f6);
+      border-radius: 99px;
+      transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .progress-pct {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--color-primary);
+      font-weight: 600;
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .obj-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .obj-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: var(--color-bg-card);
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .obj-card:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .obj-card .obj-num {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-primary);
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: var(--color-primary-light);
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .obj-card .obj-q {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .obj-card select {
+      width: 100%;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-main);
+      color: var(--color-text-primary);
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 40px;
+      transition: all 0.2s ease;
+    }
+
+    .obj-card select:focus {
+      border-color: var(--color-primary);
+      background-color: #fff;
+      box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.1);
+    }
+
+    .notes-box {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: var(--color-bg-card);
+      min-height: 120px;
+      font-size: 14px;
+      font-family: var(--font-main);
+      color: var(--color-text-primary);
+      resize: vertical;
+      width: 100%;
+      box-sizing: border-box;
+      outline: none;
+      transition: all 0.2s ease;
+      line-height: 1.6;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notes-box:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px rgba(24, 95, 165, 0.1);
+    }
+
+    .notes-box::placeholder {
+      color: var(--color-text-tertiary);
+      font-style: italic;
+      opacity: 0.6;
+    }
+
+    .save-status {
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+      font-family: var(--font-mono);
+      text-align: right;
+      margin-top: 12px;
+      height: 16px;
+    }
+
+    .footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+      font-weight: 500;
+    }
+
+    .footer-right {
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+      font-family: var(--font-mono);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 2rem;
+    }
+
+    .send-btn {
+      flex: 1;
+      padding: 14px 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: #fff;
+      font-size: 14px;
+      font-family: var(--font-main);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--color-text-primary);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .send-btn:hover {
+      background: var(--color-bg-secondary);
+      border-color: var(--color-text-tertiary);
+    }
+
+    .send-btn.primary {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(24, 95, 165, 0.2);
+    }
+
+    .send-btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(24, 95, 165, 0.3);
+      filter: brightness(1.1);
+    }
+
+    .send-btn.primary:active {
+      transform: translateY(0);
+    }
+
+    .reset-btn {
+      padding: 14px 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: transparent;
+      font-size: 14px;
+      font-family: var(--font-main);
+      cursor: pointer;
+      color: var(--color-text-tertiary);
+      transition: all 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      color: #ef4444;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      z-index: 1000;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast svg {
+      color: var(--color-success);
+    }
+
+    .btn-loading {
+      pointer-events: none;
+      opacity: 0.7;
+      filter: grayscale(0.5);
+    }
+
+    .btn-loading .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media(max-width:600px) {
+      .brief-wrap {
+        margin: 0;
+        border-radius: 0;
+        padding: 2rem 1.5rem;
+      }
+
+      .brief-header {
+        flex-direction: column;
+        text-align: left;
+      }
+
+      .brief-header-right {
+        text-align: left;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-row {
+        flex-direction: column;
+      }
+
+      .obj-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="brief-wrap">
+    <div class="brief-header">
+      <div class="brief-header-left">
+        <h1>Brief de diagnóstico estratégico</h1>
+        <h2>Propuesta SEO — Grupo McTree</h2>
+      </div>
+      <div class="brief-header-right">
+        <div class="date">Abril 2026</div>
+        <div class="badge" id="status-badge">Sin guardar</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Datos del proyecto</div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Empresa / Cliente</div>
+          <input id="f-empresa" type="text" placeholder="Grupo McTree" value="Grupo McTree" oninput="autosave()">
+        </div>
+        <div class="info-card">
+          <div class="label">Dominio principal</div>
+          <input id="f-sitio" type="text" placeholder="mctree.com.mx" value="mctree.com.mx" oninput="autosave()">
+        </div>
+        <div class="info-card">
+          <div class="label">Fecha</div>
+          <input id="f-fecha" type="text" placeholder="dd/mm/aaaa" oninput="autosave()">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Disponibilidad de Accesos (Fase 2)</div>
+      <div class="checklist" id="checklist">
+        <div class="check-item" data-id="gsc" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>¿Cuentan con Google Search Console?</strong>
+            <span>Indica si podrías otorgar permisos de administrador para auditar indexación y keywords.</span>
+          </div>
+          <div class="check-tag tag-required">Requerido</div>
+        </div>
+        <div class="check-item" data-id="ga4" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>¿Tienen implementado Google Analytics (GA4)?</strong>
+            <span>Indica si se podrá medir el tráfico orgánico y conversiones actuales.</span>
+          </div>
+          <div class="check-tag tag-required">Requerido</div>
+        </div>
+        <div class="check-item" data-id="wp" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>¿Acceso al CMS (WordPress u otros)?</strong>
+            <span>Indica si será posible crear un usuario para optimización On-Page.</span>
+          </div>
+          <div class="check-tag tag-required">Requerido</div>
+        </div>
+        <div class="check-item" data-id="hist" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>¿Tienen historial o reportes previos?</strong>
+            <span>Indica si cuentan con información de agencias previas o acciones pasadas.</span>
+          </div>
+          <div class="check-tag tag-ideal">Ideal</div>
+        </div>
+        <div class="check-item" data-id="host" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-text">
+            <strong>¿Acceso a Hosting o Servidor?</strong>
+            <span>Indica si se podrá acceder para ajustes técnicos avanzados de velocidad.</span>
+          </div>
+          <div class="check-tag tag-optional">Opcional</div>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label">Disponibilidad total</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+        </div>
+        <div class="progress-pct" id="prog-pct">0 / 5</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Enfoque y Objetivos</div>
+      <div class="obj-list">
+        <div class="obj-card">
+          <div class="obj-num">1</div>
+          <div class="obj-q">¿Qué servicio tiene mayor prioridad comercial?</div>
+          <select id="obj1" onchange="autosave()">
+            <option value="">— Seleccionar —</option>
+            <option>Trade Marketing</option>
+            <option>Experiential Marketing / BTL</option>
+            <option>Digital Solutions</option>
+            <option>Staff Training</option>
+            <option>Materiales POP / Stands</option>
+            <option>Todos los servicios por igual</option>
+          </select>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-num">2</div>
+          <div class="obj-q">¿Cuál es el alcance geográfico objetivo?</div>
+          <select id="obj2" onchange="autosave()">
+            <option value="">— Seleccionar —</option>
+            <option>Solo Ciudad de México</option>
+            <option>CDMX + Zona Metropolitana</option>
+            <option>Principales ciudades del país</option>
+            <option>Cobertura nacional completa</option>
+            <option>Internacional</option>
+          </select>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-num">3</div>
+          <div class="obj-q">Principal KPI que quieren mejorar:</div>
+          <select id="obj3" onchange="autosave()">
+            <option value="">— Seleccionar —</option>
+            <option>Generar leads y prospectos</option>
+            <option>Visibilidad y Brand Awareness</option>
+            <option>Superar tráfico de competidores</option>
+            <option>Limpieza técnica / Penalizaciones</option>
+            <option>Reclutamiento de talento</option>
+          </select>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-num">4</div>
+          <div class="obj-q">Disponibilidad para generación de contenido:</div>
+          <select id="obj4" onchange="autosave()">
+            <option value="">— Seleccionar —</option>
+            <option>Equipo interno listo para ejecutar</option>
+            <option>Equipo interno con ayuda de agencia</option>
+            <option>Delegar 100% a la agencia SEO</option>
+            <option>No contemplado actualmente</option>
+          </select>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-num">5</div>
+          <div class="obj-q">Experiencia previa con SEO comercial:</div>
+          <select id="obj5" onchange="autosave()">
+            <option value="">— Seleccionar —</option>
+            <option>Ninguna, proyecto nuevo</option>
+            <option>Sí, resultados satisfactorios</option>
+            <option>Sí, resultados por debajo de lo esperado</option>
+            <option>Solo acciones técnicas sin estrategia</option>
+          </select>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-num">6</div>
+          <div class="obj-q">Nivel de urgencia o fecha de lanzamiento:</div>
+          <select id="obj6" onchange="autosave()">
+            <option value="">— Seleccionar —</option>
+            <option>Normal (Proceso estándar)</option>
+            <option>Alta (Menos de 30 días)</option>
+            <option>Crítica (Lanzamiento inminente)</option>
+          </select>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-num">7</div>
+          <div class="obj-q">¿Quién implementará las optimizaciones técnicas?</div>
+          <select id="obj7" onchange="autosave()">
+            <option value="">— Seleccionar —</option>
+            <option>Equipo de desarrollo del cliente (Consultoría)</option>
+            <option>Deseamos que la agencia implemente (Directo)</option>
+            <option>Modelo mixto (Apoyo mutuo)</option>
+            <option>Aún no lo hemos definido</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Alcance y Complejidad</div>
+      <div class="obj-list">
+        <div class="obj-card">
+          <div class="obj-num">8</div>
+          <div class="obj-q">Tamaño aproximado del sitio web:</div>
+          <select id="obj8" onchange="autosave()">
+            <option value="">— Seleccionar —</option>
+            <option>Pequeño (Menos de 100 páginas)</option>
+            <option>Mediano (100 - 1,000 páginas)</option>
+            <option>Grande / E-commerce (>1,000 páginas)</option>
+            <option>Aun no se ha auditado</option>
+          </select>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-num">9</div>
+          <div class="obj-q">Idiomas y Mercados:</div>
+          <select id="obj9" onchange="autosave()">
+            <option value="">— Seleccionar —</option>
+            <option>Solo Español (Mercado local/nacional)</option>
+            <option>Multilingüe (Español + otros idiomas)</option>
+            <option>A expansión futura</option>
+          </select>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-num">10</div>
+          <div class="obj-q">Necesidad de Linkbuilding / Autoridad:</div>
+          <select id="obj10" onchange="autosave()">
+            <option value="">— Seleccionar —</option>
+            <option>Sí, se requiere estrategia de enlaces</option>
+            <option>No, solo SEO On-Page técnico</option>
+            <option>Lo evaluaremos según auditoría</option>
+          </select>
+        </div>
+
+        <div class="obj-card">
+          <div class="obj-num">11</div>
+          <div class="obj-q">Competidores directos (URLs o Nombres):</div>
+          <input id="obj11" type="text" placeholder="Ej. competidor1.com, competidor2.com" class="notes-box"
+            style="min-height: 44px; padding: 10px 14px;" oninput="autosave()">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Contexto Adicional</div>
+      <textarea id="f-notas" class="notes-box"
+        placeholder="Contesta aquí sobre restricciones de marca, competidores directos o cualquier detalle relevante para la estrategia..."
+        oninput="autosave()"></textarea>
+      <div class="save-status" id="save-status"></div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-left">Documento Confidencial · Uso Interno McTree</div>
+      <div class="footer-right">v2.1 · Enterprise Edition</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="reset-btn" id="btn-reset" onclick="resetForm()">Reiniciar Brief</button>
+      <button class="send-btn primary" id="btn-send" onclick="enviarBrief()">
+        <span id="btn-text">Enviar respuestas</span>
+        <div id="btn-loader" style="display:none" class="spinner"></div>
+        <svg id="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polyline points="22 2 15 22 11 13 2 9 22 2"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+      stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-msg">¡Respuestas enviadas con éxito!</span>
+  </div>
+
+  <script>
+    let saveTimer = null;
+
+    async function loadData() {
+      try {
+        const r = await window.storage.get('brief-mctree-v2');
+        if (!r) return;
+        const d = JSON.parse(r.value);
+        if (d.empresa) document.getElementById('f-empresa').value = d.empresa;
+        if (d.sitio) document.getElementById('f-sitio').value = d.sitio;
+        if (d.fecha) document.getElementById('f-fecha').value = d.fecha;
+        if (d.notas) document.getElementById('f-notas').value = d.notas;
+        if (d.checks) {
+          d.checks.forEach(id => {
+            const el = document.querySelector('[data-id="' + id + '"]');
+            if (el) el.classList.add('checked');
+          });
+        }
+        const objs = ['obj1', 'obj2', 'obj3', 'obj4', 'obj5', 'obj6', 'obj7', 'obj8', 'obj9', 'obj10', 'obj11'];
+        objs.forEach(id => {
+          if (d[id]) document.getElementById(id).value = d[id];
+        });
+        updateProgress();
+        setBadge(true);
+        document.getElementById('save-status').textContent = 'Sincronizado: ' + (d.savedAt || '—');
+      } catch (e) { }
+    }
+
+    function getData() {
+      const checks = Array.from(document.querySelectorAll('.check-item.checked')).map(el => el.dataset.id);
+      return {
+        empresa: document.getElementById('f-empresa').value,
+        sitio: document.getElementById('f-sitio').value,
+        fecha: document.getElementById('f-fecha').value,
+        notas: document.getElementById('f-notas').value,
+        obj1: document.getElementById('obj1').value,
+        obj2: document.getElementById('obj2').value,
+        obj3: document.getElementById('obj3').value,
+        obj4: document.getElementById('obj4').value,
+        obj5: document.getElementById('obj5').value,
+        obj6: document.getElementById('obj6').value,
+        obj7: document.getElementById('obj7').value,
+        obj8: document.getElementById('obj8').value,
+        obj9: document.getElementById('obj9').value,
+        obj10: document.getElementById('obj10').value,
+        obj11: document.getElementById('obj11').value,
+        checks,
+        savedAt: new Date().toLocaleString('es-MX', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' })
+      };
+    }
+
+    function setBadge(saved) {
+      const b = document.getElementById('status-badge');
+      if (saved) {
+        b.textContent = 'Sincronizado';
+        b.className = 'badge saved';
+      } else {
+        b.textContent = 'Pendiente de guardar';
+        b.className = 'badge';
+      }
+    }
+
+    function autosave() {
+      setBadge(false);
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          const d = getData();
+          await window.storage.set('brief-mctree-v2', JSON.stringify(d));
+          setBadge(true);
+          document.getElementById('save-status').textContent = 'Guardado automáticamente: ' + d.savedAt;
+        } catch (e) {
+          document.getElementById('save-status').textContent = 'Error de conexión.';
+        }
+      }, 1000);
+    }
+
+    function toggleCheck(el) {
+      el.classList.toggle('checked');
+      updateProgress();
+      autosave();
+    }
+
+    function updateProgress() {
+      const items = document.querySelectorAll('.check-item');
+      const checked = document.querySelectorAll('.check-item.checked');
+      const pct = Math.round((checked.length / items.length) * 100);
+      const fill = document.getElementById('prog-fill');
+      fill.style.width = pct + '%';
+      document.getElementById('prog-pct').textContent = checked.length + ' / ' + items.length;
+    }
+
+    async function resetForm() {
+      if (!confirm('¿Seguro que deseas reiniciar el brief? Se perderán todos los datos actuales.')) return;
+      try { await window.storage.delete('brief-mctree-v2'); } catch (e) { }
+      location.reload();
+    }
+
+    function showToast(msg, success = true) {
+      const t = document.getElementById('toast');
+      const m = document.getElementById('toast-msg');
+      m.textContent = msg;
+      t.className = 'toast show';
+      if (!success) t.style.background = '#ef4444';
+      setTimeout(() => { t.className = 'toast'; }, 4000);
+    }
+
+    async function enviarBrief() {
+      const btn = document.getElementById('btn-send');
+      const btnText = document.getElementById('btn-text');
+      const btnIcon = document.getElementById('btn-icon');
+      const btnLoader = document.getElementById('btn-loader');
+
+      // REEMPLAZAR ESTA URL con la de tu Google Apps Script
+      const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxRHswUVR2OY--bOspWPIitIFN42NiEkWxbQogh1n0cn_7fxA_5getHV3p0n0ptUkMHpQ/exec';
+
+      if (WEB_APP_URL.includes('TU_ID_AQUI')) {
+        alert('Por favor, configura la URL de tu Google Apps Script en el código.');
+        generarCotizacionPrompt(); // Fallback al prompt por ahora
+        return;
+      }
+
+      const data = getData();
+
+      // Activo estado de carga
+      btn.classList.add('btn-loading');
+      btnText.textContent = 'Enviando...';
+      btnIcon.style.display = 'none';
+      btnLoader.style.display = 'block';
+
+      const params = new URLSearchParams();
+      params.append('formData', JSON.stringify(data));
+
+      try {
+        await fetch(WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: params
+        });
+
+        showToast('¡Brief enviado con éxito a Google Sheets!');
+        
+        // Limpiamos el almacenamiento local y reiniciamos el formulario tras 2 segundos
+        setTimeout(async () => {
+          try { await window.storage.delete('brief-mctree-v2'); } catch(e) {}
+          location.reload();
+        }, 2000);
+
+      } catch (e) {
+        showToast('Error al enviar. Inténtalo de nuevo.', false);
+        console.error(e);
+      } finally {
+        btn.classList.remove('btn-loading');
+        btnText.textContent = 'Enviar respuestas';
+        btnIcon.style.display = 'block';
+        btnLoader.style.display = 'none';
+      }
+    }
+
+    function generarCotizacionPrompt() {
+      const d = getData();
+      const checks = d.checks.length > 0 ? d.checks.join(', ') : 'ninguno aún';
+      const msg = `Actúa como un Consultor SEO Senior. Genera una propuesta estratégica detallada para ${d.empresa} (${d.sitio}) con los siguientes datos del brief inicial:
+
+1. Objetivos: ${d.obj3 || 'Crecimiento orgánico'}.
+2. Servicio Prioritario: ${d.obj1 || 'General'}.
+3. Alcance: ${d.obj2 || 'Nacional'}.
+4. Capacidad de Contenido: ${d.obj4 || 'No definida'}.
+5. Urgencia: ${d.obj6 || 'Estándar'}.
+6. Responsable de Implementación: ${d.obj7 || 'Por definir'}.
+7. Tamaño del Sitio: ${d.obj8 || 'Por evaluar'}.
+8. Idiomas: ${d.obj9 || 'Español'}.
+9. Necesidad Linkbuilding: ${d.obj10 || 'Por evaluar'}.
+10. Competidores: ${d.obj11 || 'No especificados'}.
+11. Disponibilidad de Accesos confirmada: ${checks}.
+
+Nota: El cliente ha confirmado disponibilidad para otorgar estos accesos una vez iniciado el proyecto.`;
+      sendPrompt(msg);
+    }
+
+    loadData();
+  </script>
+</body>
+
+</html>
